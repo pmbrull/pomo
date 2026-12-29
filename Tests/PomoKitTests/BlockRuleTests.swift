@@ -89,6 +89,12 @@ struct BlockRuleTests {
         #expect(home == obsidian)
     }
 
+    @Test("while nothing is blocked, home is simply the app used last")
+    func homeOutsideARound() {
+        #expect(Home.choose(recent: [slack, obsidian], running: [obsidian, slack], setup: nil) == slack)
+        #expect(Home.choose(recent: [pomo, raycast], running: [finder, slack], setup: nil) == slack)
+    }
+
     @Test("when no allowed app is running there is nowhere but Finder")
     func homeless() {
         #expect(Home.choose(recent: [slack, pomo, raycast], running: [slack], setup: study) == nil)

@@ -26,9 +26,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             start: { [weak self] in self?.begin { $0.start() } },
             pause: { [weak self] in self?.coordinator.pause() },
             resume: { [weak self] in self?.begin { $0.resume() } },
-            endEarly: { [weak self] in self?.coordinator.endEarly() },
+            endEarly: { [weak self] in self?.stop { $0.endEarly() } },
             skipBreak: { [weak self] in self?.begin { $0.skipBreak() } },
-            stopBreak: { [weak self] in self?.coordinator.stopBreak() },
+            stopBreak: { [weak self] in self?.stop { $0.stopBreak() } },
             setFocusMinutes: { [weak self] minutes in
                 self?.coordinator.change { $0.current.focusMinutes = minutes }
             },
@@ -47,6 +47,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         doorman.onBounce = { [weak self] in self?.explain($0) }
         doorman.onCover = { [weak self] in self?.cover($0, at: $1) }
         doorman.onUncover = { [weak self] in self?.curtain.uncover($0) }
+        doorman.isChoosing = { [weak self] in self?.settings.isInFront ?? false }
+        settings.onLeave = { [weak self] in self?.doorman.clearScreen() }
+        settings.onClose = { [weak self] in
+            self?.doorman.clearScreen()
+            self?.doorman.goHome()
+        }
         panel.onOpenOrClose = { [weak self] in self?.statusItem.setHighlighted($0) }
         panel.onNudge = { [weak self] in self?.nudge($0) }
         watchTheClock()
@@ -55,6 +61,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if isFirstLaunch {
             DispatchQueue.main.async { self.panel.open(below: self.statusItem.button) }
         }
+    }
+
+    func applicationWillTerminate(_: Notification) {
+        doorman.follow(nil)
+        doorman.giveBack()
     }
 
     /// Opening pomo again, from Finder or Spotlight, is the way in when the menu bar is too full to show
@@ -69,10 +80,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.toggle(below: statusItem.button)
     }
 
-    /// A round begins: get out of the way of the app to study in.
+    /// A round begins: get out of the way of the app to study in. With no apps chosen there is no such app,
+    /// and
+    /// the panel is where choosing them is offered.
     private func begin(_ action: (Coordinator) -> Void) {
-        panel.close()
+        if !coordinator.setup.apps.isEmpty {
+            panel.close()
+        }
         action(coordinator)
+    }
+
+    /// Somebody is done, so everything is as it was before. Not on a break or a pause: those are short, and a
+    /// screen full of windows jumping back is no rest.
+    private func stop(_ action: (Coordinator) -> Void) {
+        action(coordinator)
+        doorman.giveBack()
     }
 
     private func nudge(_ steps: Int) {

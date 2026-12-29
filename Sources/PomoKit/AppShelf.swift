@@ -4,6 +4,10 @@ import Foundation
 public enum AppShelf {
     /// `first` are the apps that were ticked when the list was opened. They are passed in, and not read
     /// from the setup, so a row stays where it is while somebody ticks it.
+    ///
+    /// One app can be here twice with different names: VS Code is "Code" while it runs. It is listed once,
+    /// but
+    /// either name finds it.
     public static func rows(
         installed: [AppRef],
         first: [AppRef],
@@ -12,8 +16,8 @@ public enum AppShelf {
         let wanted = query.trimmingCharacters(in: .whitespacesAndNewlines)
         var seen: Set<String> = []
         return (byName(first) + byName(installed)).filter { app in
-            seen.insert(app.bundleID).inserted
-                && (wanted.isEmpty || app.name.localizedStandardContains(wanted))
+            (wanted.isEmpty || app.name.localizedStandardContains(wanted))
+                && seen.insert(app.bundleID).inserted
         }
     }
 

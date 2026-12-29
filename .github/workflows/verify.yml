@@ -37,7 +37,7 @@ jobs:
           plutil -lint $app/Info.plist
           test "$(/usr/libexec/PlistBuddy -c 'Print :LSUIElement' $app/Info.plist)" = true
           test -f $app/Resources/AppIcon.icns
-          test "$(ls $app/Resources/Fonts/*.ttf | wc -l)" -eq 4
+          test "$(find $app/Resources/Fonts -name '*.ttf' | wc -l)" -eq 4
           test -f $app/Resources/Fonts/OFL.txt
 
   # People's own Macs build pomo when they install it, so this is where a compiler we do not have shows up.

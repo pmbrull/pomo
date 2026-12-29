@@ -26,7 +26,7 @@ make doctor    # what the chosen setup would block right now
 - **Decisions go in `PomoKit`, test first.** The app has no tests, so a rule written there is a rule nobody
   checks. Tests pass the time in; nothing in the kit reads a clock.
 - **Never quit an app, ask for a permission or use the network.** `make arch` fails.
-- **Colours, fonts and sizes go in `Look/`**, and a change of look is checked in `make shots`.
+- **Colours, fonts and shared sizes go in `Look/`**, and a change of look is checked in `make shots`.
 - Blocking is only proved by trying it: `pomo doctor --bounce <bundle id>`, while opening that app. Use an app
   nobody needs, because a real round also hides your terminal.
 - The words on screen are lower case and plain. Comments say why, in whole sentences, up to 110 columns.

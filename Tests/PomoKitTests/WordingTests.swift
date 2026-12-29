@@ -131,6 +131,16 @@ struct WordingTests {
         #expect(card == CardText(title: "not yet", body: "slack opens at 22:38"))
     }
 
+    @Test("a long app name is cut on that card, never the time, which is the point of it")
+    func bounceCardWithALongName() {
+        func body(_ app: String) -> String {
+            CardText.bounce(app: app, opens: at(25), clock: clock).body
+        }
+        #expect(body("Google Chrome") == "google chrome opens at 22:38")
+        #expect(body("Microsoft PowerPoint 25") == "microsoft powerpoint… opens at 22:38")
+        #expect(body("Affinity Photo 2 Beta x") == "affinity photo 2 beta… opens at 22:38")
+    }
+
     @Test("the cards for what happens by itself")
     func happeningCards() {
         func card(_ happening: Happening, _ setup: Setup? = nil) -> CardText {

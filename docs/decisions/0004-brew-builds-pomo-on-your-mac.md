@@ -5,16 +5,17 @@
 
 ## Context
 
-`brew install` has to be enough, for anybody. macOS refuses a downloaded app that Apple has not checked, Apple
-only checks apps from paid developer accounts, and pomo should not stop installing the day nobody pays for one.
-Homebrew marks everything it downloads for a cask as downloaded, and has no option any more to leave that out.
+`brew install` has to be enough, for anybody. macOS refuses a downloaded app that Apple has not checked,
+Apple only checks apps from paid developer accounts, and pomo should not stop installing the day nobody pays
+for one. Homebrew marks everything it downloads for a cask as downloaded, and has no option any more to leave
+that out.
 
 An app that was built on the Mac itself carries no such mark. macOS opens it without a question.
 
 ## Decision
 
 The cask downloads the source of a tagged version, runs `scripts/brew-build.sh` in it, and moves the app that
-comes out to `/Applications`. The cask lives in [pmbrull/homebrew-tap](https://github.com/pmbrull/homebrew-tap)
+comes out to `/Applications`. It lives in [pmbrull/homebrew-tap](https://github.com/pmbrull/homebrew-tap),
 and `scripts/make-cask.sh` writes it.
 
 Tried or considered, and not taken:
@@ -31,7 +32,7 @@ Tried or considered, and not taken:
   6: Xcode 16, or Command Line Tools of the same age. Homebrew asks for those tools anyway. When they are too
   old or broken, the script says what to do.
 - The build happens on Macs we never see, so CI installs the cask on macOS 15 and 26, on Apple silicon and
-  Intel (`scripts/check-cask.sh`).
+  Intel, and tries the blocking there too (`scripts/check-cask.sh`).
 - `SMAppService`, the newer way to open at login, refuses an app without a certificate ("operation not
   permitted"). pomo puts a file in `~/Library/LaunchAgents` instead.
 - `brew uninstall --zap` removes that file and the settings, and plain `brew uninstall` leaves both. Listed

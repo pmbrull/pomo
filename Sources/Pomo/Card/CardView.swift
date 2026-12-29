@@ -22,13 +22,14 @@ struct CardView: View {
                 Text(text.body).font(Mono.regular(12.5)).foregroundStyle(Palette.cardText)
             }
             .lineLimit(1)
-            Spacer(minLength: 0)
+            .frame(
+                minWidth: icon == nil ? Metrics.cardWordsAlone : Metrics.cardWords, alignment: .leading
+            )
             MiniClockView(clock: clock, tone: tone, size: 50)
         }
         .padding(.leading, icon == nil ? 26 : 22)
         .padding(.trailing, 15)
         .padding(.vertical, 13)
-        .frame(width: Metrics.cardWidth)
         .background(
             LinearGradient(colors: Palette.card, startPoint: .top, endPoint: .bottom), in: shape
         )

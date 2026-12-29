@@ -60,17 +60,19 @@ clock and the settings never disagree **(my call)**.
 **Focusing.** Start and end are fixed. The minute hand walks from one to the other; what is behind it
 fades. A faint green arc after the end marker shows the break to come.
 
-**Break.** Starts by itself when the round ends. Same clock in green, every app opens again. Every
+**Break.** Starts by itself when the round ends. Same clock in green, every app can be opened. Every
 fourth break is the long one **(my call: 25 / 5 / 15 minutes, 4 rounds, all configurable)**. When it
 ends, pomo waits for you to press start, so it never blocks apps while you are away. A switch makes
 the next round start by itself **(my call)**.
 
-**Pause (my call).** Opens every app, and the end marker slides later for as long as you stay paused,
+**Pause (my call).** Every app can be opened, and the end marker slides later for as long as you stay paused,
 so the cost is visible on the clock. This is also the way out when you need a blocked app: there is no
 "let me in" button on the card, because that button would be pressed every time. Resuming hides the
 blocked apps again.
 
-**End early.** Back to ready. The round does not count.
+**End early.** Back to ready, and every app pomo hid is shown again. The round does not count. The same
+happens when pomo quits. On a break or a pause they stay hidden until somebody opens them: ten windows
+jumping back is no rest **(my call)**.
 
 **Skip break.** Starts the next round.
 
@@ -96,6 +98,10 @@ Never blocked, whatever the setup says:
 At the start of a round every blocked app is hidden and, if one of them was in front, the most recently
 used allowed app comes forward. A link opened from a chosen app loads in the hidden browser and is
 waiting there at the break.
+
+Changing the list in the middle of a round counts at once for the app that was ticked. Hiding everything
+else waits until settings are closed or left: somebody who ticks the first app is still choosing
+**(my call)**.
 
 How macOS behaves when an app is hidden was measured on this Mac, and is written down in
 [ADR-0001](../../decisions/0001-hide-apps-never-quit-them.md). Hiding once is not enough, so pomo brings

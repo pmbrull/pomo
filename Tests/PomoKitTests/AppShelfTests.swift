@@ -38,6 +38,16 @@ struct AppShelfTests {
         #expect(names([copy], first: [Self.obsidian]) == ["Obsidian"])
     }
 
+    @Test("an app that calls itself something else while it runs is found by both names")
+    func twoNames() {
+        let onDisk = AppRef(bundleID: "com.microsoft.VSCode", name: "Visual Studio Code")
+        let running = AppRef(bundleID: "com.microsoft.VSCode", name: "Code")
+        #expect(names([running, onDisk]) == ["Code"])
+        #expect(names([running, onDisk], matching: "visual") == ["Visual Studio Code"])
+        #expect(names([onDisk], first: [running], matching: "visual") == ["Visual Studio Code"])
+        #expect(names([running, onDisk], matching: "code") == ["Code"])
+    }
+
     @Test("search looks anywhere in the name and ignores capitals, accents and stray spaces")
     func search() {
         let installed = [Self.cafe, Self.obsidian, Self.books]

@@ -5,10 +5,9 @@ From a green `main` to `brew install --cask pmbrull/tap/pomo`. The reasons are i
 
 1. **Version.** In `Resources/Info.plist`, raise `CFBundleShortVersionString` (X.Y.Z, which names the tag) and
    `CFBundleVersion` (a whole number, one more each time). Merge that.
-2. **Check.** `make verify`, then `make run` and a look at it. After a macOS update also
-   `.build/pomo.app/Contents/MacOS/pomo doctor --bounce com.apple.calculator`, and open Calculator a few
-   times while it runs. CI has installed the cask on macOS 15 and 26; `make cask` does the same here, on a Mac
-   where pomo is not installed.
+2. **Check.** `make verify`, then `make run` and a look at it. CI has installed the cask on macOS 15 and 26,
+   opened it and tried the blocking. On a newer macOS, `make cask` does the same here, where pomo must not be
+   installed yet and Calculator will come and go for half a minute.
 3. **Publish it.** `gh release create vX.Y.Z --target main --generate-notes`.
 4. **Update the tap.** `./scripts/make-cask.sh` downloads the source that GitHub packed for that tag and writes
    `.build/pomo.rb` with its checksum. Copy that to `Casks/pomo.rb` in

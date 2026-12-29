@@ -3,20 +3,29 @@ import SwiftUI
 
 @MainActor
 final class SettingsController: NSObject, NSWindowDelegate {
+    /// Closing the last window of a menu bar app leaves nobody with the keyboard.
+    var onClose: () -> Void = {}
+    /// Somebody went on with another app and left the window open.
+    var onLeave: () -> Void = {}
+
     private let makeContent: () -> NSView
     private var window: NSWindow?
-    /// Closing the last window of a menu bar app leaves nobody with the keyboard, so it goes back.
-    private var cameFrom: NSRunningApplication?
 
     init(makeContent: @escaping () -> NSView) {
         self.makeContent = makeContent
+        super.init()
+        NotificationCenter.default.addObserver(
+            forName: NSApplication.didResignActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.onLeave() }
+        }
+    }
+
+    var isInFront: Bool {
+        window != nil && NSApp.isActive
     }
 
     func open() {
-        let front = NSWorkspace.shared.frontmostApplication
-        if front != .current {
-            cameFrom = front
-        }
         let window = window ?? makeWindow()
         self.window = window
         // Without this the window opens behind the app that is in front.
@@ -26,8 +35,7 @@ final class SettingsController: NSObject, NSWindowDelegate {
 
     func windowWillClose(_: Notification) {
         window = nil
-        cameFrom?.activate()
-        cameFrom = nil
+        onClose()
     }
 
     private func makeWindow() -> NSWindow {

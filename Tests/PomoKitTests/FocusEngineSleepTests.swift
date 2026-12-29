@@ -37,6 +37,18 @@ struct FocusEngineSleepTests {
 
         var prompt = focusing()
         #expect(prompt.advance(study, startsNextRound: false, now: at(25, 59)) != nil)
+        var tooLate = focusing()
+        #expect(tooLate.advance(study, startsNextRound: false, now: at(26, 1)) == nil)
+    }
+
+    @Test("a break noticed a minute late no longer starts the next round")
+    func lateNextRound() {
+        var prompt = focusing()
+        #expect(prompt.advance(study, startsNextRound: true, now: at(30, 59)) != nil)
+        #expect(prompt.isBlocking)
+        var tooLate = focusing()
+        #expect(tooLate.advance(study, startsNextRound: true, now: at(31, 1)) == nil)
+        #expect(!tooLate.isBlocking)
     }
 
     @Test("a round never starts by itself in the past")

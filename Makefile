@@ -64,7 +64,8 @@ doctor: app ## Say what the chosen setup would block on this Mac right now
 icon: ## Draw Resources/AppIcon.icns from scripts/make-icon.swift
 	@./scripts/make-icon.sh
 
-install: app ## Copy the app into /Applications
+install: ## Build it the way people get it and copy it into /Applications
+	@$(MAKE) app CONFIG=release
 	@rm -rf /Applications/pomo.app && cp -R "$(BUNDLE)" /Applications/pomo.app
 	@echo "installed /Applications/pomo.app"
 

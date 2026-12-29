@@ -99,8 +99,15 @@ public struct CardText: Equatable, Sendable {
     public let title: String
     public let body: String
 
+    /// The longest name that fits. The card grows with it up to here.
+    private static let longestName = 22
+
     public static func bounce(app: String, opens: Date, clock: ClockText) -> CardText {
-        CardText(title: "not yet", body: "\(app.lowercased()) opens at \(clock.string(opens))")
+        var name = app.lowercased()
+        if name.count > longestName {
+            name = name.prefix(longestName - 1).trimmingCharacters(in: .whitespaces) + "…"
+        }
+        return CardText(title: "not yet", body: "\(name) opens at \(clock.string(opens))")
     }
 
     public static func happening(

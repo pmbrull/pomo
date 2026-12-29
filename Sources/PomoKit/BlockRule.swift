@@ -28,21 +28,22 @@ public extension Setup {
     }
 }
 
-/// Where a bounced user lands.
+/// Where a bounced user lands, and where the keyboard goes when pomo's settings close.
 public enum Home {
-    /// `recent` is newest first. `nil` means no allowed app is running, which leaves Finder.
+    /// `recent` is newest first, and `setup` is `nil` while nothing is blocked. The answer `nil` means no
+    /// allowed app is running, which leaves Finder.
     public static func choose(
-        recent: [AppFacts], running: [AppFacts], setup: Setup
+        recent: [AppFacts], running: [AppFacts], setup: Setup?
     ) -> AppFacts? {
         let isPlaceToBe = { (app: AppFacts) in
-            app.isRegular && !app.isPomo && !setup.blocks(app)
+            app.isRegular && !app.isPomo && setup?.blocks(app) != true
         }
         if let last = recent.first(where: isPlaceToBe) {
             return last
         }
 
         let open = running.filter { isPlaceToBe($0) && !$0.isSystemPart }
-        guard setup.mode == .only else { return open.first }
+        guard let setup, setup.mode == .only else { return open.first }
         return setup.apps.lazy
             .compactMap { wanted in open.first { $0.bundleID == wanted.bundleID } }
             .first ?? open.first

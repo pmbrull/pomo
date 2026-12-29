@@ -16,6 +16,7 @@ does.
 
 ```bash
 brew install --cask pmbrull/tap/pomo
+open -a pomo
 ```
 
 It needs macOS 15 or later, on Apple silicon or Intel. brew builds pomo on your Mac, so give it a minute
@@ -24,6 +25,9 @@ It needs macOS 15 or later, on Apple silicon or Intel. brew builds pomo on your 
 
 The first time, the panel opens by itself under the small clock in the menu bar. Choose the apps that stay
 open and press start. Until you have chosen some, pomo is a plain timer and hides nothing.
+
+If you cannot see the clock, the menu bar is full: open pomo again, from Spotlight or with `open -a pomo`, and
+the panel opens. That works in the middle of a round too.
 
 Without brew, you need Xcode 16 or later, and nothing else:
 
@@ -49,6 +53,9 @@ press start, so it never blocks anything while you are away. Every fourth break 
 end of the round moves later for as long as that lasts. There is no "let me in" button on the card on
 purpose: it would be pressed every time.
 
+**End early**, or quit pomo, and every window it hid is back where it was. On a break or a pause they stay
+hidden until you open them, so you are not greeted by all of them at once.
+
 Drag the amber mark at the end of the slice to make a round longer or shorter, up to an hour.
 
 ## Choosing the apps
@@ -69,8 +76,8 @@ without a Dock icon, such as Raycast.
 - It is not a lock. Quit pomo and nothing is blocked any more.
 - It does not block websites, and it cannot silence other apps: Slack's banners still appear. macOS gives
   apps no way to switch a Focus on.
-- It asks for no permission, never uses the network and never quits another app. The build fails if code
-  appears that would ([the checks](scripts/check-architecture.sh)).
+- It asks for no permission, never uses the network and never quits another app.
+  [A check](scripts/check-architecture.sh) looks for code that would, and runs on every change.
 
 A blocked app can be seen for a moment before it goes: usually less than a tenth of a second, up to half a
 second when it was not running yet.
@@ -83,6 +90,10 @@ blocks that one app for 30 seconds and tells you how it went:
 ```bash
 /Applications/pomo.app/Contents/MacOS/pomo doctor
 ```
+
+pomo was made on macOS 27 and is tried on 15 and 26 before every release, on Macs without a person in front of
+them. If blocking does not hold on yours, that output is what to put in
+[an issue](https://github.com/pmbrull/pomo/issues).
 
 ## Working on it
 

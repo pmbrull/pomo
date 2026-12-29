@@ -74,7 +74,9 @@ enum Metrics {
     static let panelRadius: CGFloat = 18
     static let margin: CGFloat = 20
     static let buttonHeight: CGFloat = 35
-    static let cardWidth: CGFloat = 336
+    /// What the words on a card get at least, next to an icon and without one. A long name makes it wider.
+    static let cardWords: CGFloat = 183
+    static let cardWordsAlone: CGFloat = 230
     static let settings = CGSize(width: 680, height: 620)
     static let sidebar: CGFloat = 164
     static let cardRadius: CGFloat = 46

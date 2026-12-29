@@ -37,7 +37,7 @@ No third-party code.
 | `MenuBar`, `Panel` | the small clock, and the panel under it |
 | `Card` | the card that says "not yet", and the curtain over full screen |
 | `Settings` | setups, the app list, general |
-| `Look` | every colour, font and size, and the controls drawn with them |
+| `Look` | every colour and font, shared sizes, and the controls drawn with them |
 
 ## Promises
 
@@ -47,11 +47,12 @@ No third-party code.
 2. pomo never quits another app.
 3. pomo asks for no permission.
 4. pomo never uses the network.
-5. Colours, fonts and sizes live in `Look`.
+5. Colours and fonts live in `Look`.
 
 And three that a check cannot see:
 
 - **The library is told the time.** Nothing in it reads a clock, so a test can be about any moment.
-- **Quitting ends the block.** Blocking exists only while pomo runs. Nothing is left behind to undo.
+- **Quitting ends the block.** Blocking exists only while pomo runs, and what it hid is shown again when it
+  quits.
 - **pomo sleeps between events.** The engine says when the next thing happens and the app waits for that. The
   one exception is a cover over a full-screen app, which is looked at four times a second while it is up.

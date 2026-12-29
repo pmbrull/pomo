@@ -19,12 +19,7 @@
                 write(panel, as: "panel-\(name)", size: Metrics.panel, into: folder)
             }
             for (name, card) in cards {
-                write(
-                    card,
-                    as: "card-\(name)",
-                    size: CGSize(width: Metrics.cardWidth, height: 76),
-                    into: folder
-                )
+                write(card, as: "card-\(name)", into: folder)
             }
             let busy = playing(from: time(12, 26), for: 7)
             let words = CardText.bounce(app: "Slack", opens: time(12, 51), clock: ClockText())
@@ -159,6 +154,10 @@
                     .bounce(app: "Slack", opens: time(12, 51), clock: clock), busy,
                     icon: "com.tinyspeck.slackmacgap"
                 )),
+                ("bounce-long-name", card(
+                    .bounce(app: "Microsoft PowerPoint 2027", opens: time(12, 51), clock: clock), busy,
+                    icon: "com.google.Chrome"
+                )),
                 ("break", card(.happening(rest, setup: study.current, clock: clock), resting)),
                 ("over", card(
                     .happening(.breakEnded(resting.now), setup: study.current, clock: clock),
@@ -211,8 +210,12 @@
 
         // MARK: - Drawing
 
-        static func write(_ view: some View, as name: String, size: CGSize, into folder: URL) {
+        /// Without a size, the picture is as large as the view wants to be.
+        static func write(
+            _ view: some View, as name: String, size fixed: CGSize? = nil, into folder: URL
+        ) {
             let host = NSHostingView(rootView: view)
+            let size = fixed ?? host.fittingSize
             let window = NSWindow(
                 contentRect: NSRect(origin: .zero, size: size), styleMask: .borderless,
                 backing: .buffered, defer: false

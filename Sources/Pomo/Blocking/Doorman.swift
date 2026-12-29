@@ -14,6 +14,8 @@ final class Doorman {
     var onUncover: (NSRunningApplication) -> Void = { _ in }
     /// It is over: the app stayed away, or pomo stopped trying.
     var onOutcome: (NSRunningApplication) -> Void = { _ in }
+    /// Whether somebody is picking apps at this moment.
+    var isChoosing: () -> Bool = { false }
 
     /// Clearing the screen at the start brings other apps forward for a moment. Nobody opened those, so
     /// they get no card.
@@ -25,6 +27,9 @@ final class Doorman {
     private var recent: [NSRunningApplication] = []
     private var chases: [pid_t: Chase] = [:]
     private var covered: Set<NSRunningApplication> = []
+    /// What pomo hid itself. An app that somebody else hid is not pomo's to show again.
+    private var putAway: Set<NSRunningApplication> = []
+    private var hasToClearScreen = false
     /// Only the look planned last counts: an app that comes forward again starts over.
     private var turns: [pid_t: Int] = [:]
     private var quietUntil = Date.distantPast
@@ -47,13 +52,38 @@ final class Doorman {
     func follow(_ setup: Setup?) {
         // Renaming a setup or changing its lengths in the middle of a round blocks nothing new.
         let isSameRule = setup?.mode == self.setup?.mode && setup?.apps == self.setup?.apps
+        let isEdit = setup != nil && self.setup != nil
         self.setup = setup
         guard !isSameRule else { return }
         chases = [:]
         covered.forEach(uncover)
+        hasToClearScreen = setup != nil
+        if isEdit {
+            giveBack()
+        }
+        // Ticking the first app of a list blocks all the others. That can wait until the list is finished.
+        if !isEdit || !isChoosing() {
+            clearScreen()
+        }
+    }
+
+    /// Hides what is blocked and in sight, unless that was done already.
+    func clearScreen() {
+        guard hasToClearScreen else { return }
+        hasToClearScreen = false
         quietUntil = Date().addingTimeInterval(Self.quietStart)
         let screen = ScreenContents.now()
         sendAway { !$0.isHidden || screen.showing($0.processIdentifier) != .nothing }
+    }
+
+    /// Shows what pomo hid and does not block any more. The windows come back where they were and the
+    /// keyboard
+    /// stays where it is.
+    func giveBack() {
+        for app in putAway where setup?.blocks(AppFacts(app)) != true {
+            putAway.remove(app)
+            app.unhide()
+        }
     }
 
     // MARK: - What macOS reports
@@ -84,9 +114,14 @@ final class Doorman {
     }
 
     private func showedUp(_ app: NSRunningApplication) {
-        guard let setup, setup.blocks(AppFacts(app)),
-              chases[app.processIdentifier] == nil else { return }
-        chase(app)
+        guard let setup, setup.blocks(AppFacts(app)) else {
+            // Somebody brought it back. If they hide it again, it is theirs.
+            putAway.remove(app)
+            return
+        }
+        if chases[app.processIdentifier] == nil {
+            chase(app)
+        }
     }
 
     /// Swiping can bring a blocked app into view without bringing it forward, and leave a covered one
@@ -148,6 +183,7 @@ final class Doorman {
             }
             // The answer is ignored on purpose: it is "no" even when the app does hide.
             app.hide()
+            putAway.insert(app)
             look(at: app, in: delay)
         case let .unhide(delay):
             app.unhide()
@@ -186,9 +222,8 @@ final class Doorman {
         }
     }
 
-    /// Brings the allowed app that was used last forward, or Finder if there is none.
-    private func goHome() {
-        guard let setup else { return }
+    /// Brings the app that was used last forward, or Finder if there is none. A blocked one does not count.
+    func goHome() {
         let open = NSWorkspace.shared.runningApplications
         recent.removeAll(where: \.isTerminated)
         let choice = Home.choose(
