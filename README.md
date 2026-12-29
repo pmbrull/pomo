@@ -91,8 +91,9 @@ blocks that one app for 30 seconds and tells you how it went:
 /Applications/pomo.app/Contents/MacOS/pomo doctor
 ```
 
-pomo was made on macOS 27 and is tried on 15 and 26 before every release, on Macs without a person in front of
-them. If blocking does not hold on yours, that output is what to put in
+pomo was made on macOS 27. For macOS 15 and 26, GitHub's Macs install every change and try the blocking,
+without a person in front of them: [these are the results](https://github.com/pmbrull/pomo/actions/workflows/verify.yml).
+If it does not hold on yours, that output is what to put in
 [an issue](https://github.com/pmbrull/pomo/issues).
 
 ## Working on it
