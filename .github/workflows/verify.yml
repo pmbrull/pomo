@@ -41,11 +41,12 @@ jobs:
           test -f $app/Resources/Fonts/OFL.txt
 
   # People's own Macs build pomo when they install it, so this is where a compiler we do not have shows up.
+  # Not on macos-15-intel: it builds there, but that machine has no graphics card, and SwiftUI cannot draw.
   install:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-15-intel, macos-26, macos-26-intel]
+        os: [macos-15, macos-26, macos-26-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

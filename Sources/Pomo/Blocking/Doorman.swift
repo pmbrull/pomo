@@ -76,9 +76,8 @@ final class Doorman {
         sendAway { !$0.isHidden || screen.showing($0.processIdentifier) != .nothing }
     }
 
-    /// Shows what pomo hid and does not block any more. The windows come back where they were and the
-    /// keyboard
-    /// stays where it is.
+    /// Shows what pomo hid and does not block any more. The windows come back where they were, and the
+    /// keyboard stays where it is.
     func giveBack() {
         for app in putAway where setup?.blocks(AppFacts(app)) != true {
             putAway.remove(app)

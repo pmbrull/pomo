@@ -20,7 +20,7 @@ cleanup() {
 trap cleanup EXIT
 
 ./scripts/make-cask.sh --local
-brew tap-new --no-git "$tap" >/dev/null
+# By hand, because `brew tap-new` leaves brew in developer mode.
 casks="$(brew --repository "$tap")/Casks"
 mkdir -p "$casks"
 cp .build/pomo.rb "$casks/"

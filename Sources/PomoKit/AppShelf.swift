@@ -6,8 +6,7 @@ public enum AppShelf {
     /// from the setup, so a row stays where it is while somebody ticks it.
     ///
     /// One app can be here twice with different names: VS Code is "Code" while it runs. It is listed once,
-    /// but
-    /// either name finds it.
+    /// but either name finds it.
     public static func rows(
         installed: [AppRef],
         first: [AppRef],

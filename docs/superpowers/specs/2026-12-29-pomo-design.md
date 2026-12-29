@@ -164,5 +164,6 @@ File layout, names, the settings window's exact look, the icon (the clock face),
 
 - A blocked app can flash for about 60 ms, and for up to about 430 ms while launching.
 - Notification banners still show.
-- It rests on behaviour of macOS that is not documented, and was only tried on macOS 27.3. macOS 15 and
-  26 have not been tried.
+- It rests on behaviour of macOS that is not documented and was measured on macOS 27.3. On 15 and 26, CI
+  tries that an ordinary app is kept away. Full screen, with one display and with two, was only tried on
+  27.3.

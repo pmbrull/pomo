@@ -80,9 +80,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.toggle(below: statusItem.button)
     }
 
-    /// A round begins: get out of the way of the app to study in. With no apps chosen there is no such app,
-    /// and
-    /// the panel is where choosing them is offered.
+    /// A round begins: get out of the way of the app to study in. With no apps chosen there is none, and the
+    /// panel is where choosing them is offered.
     private func begin(_ action: (Coordinator) -> Void) {
         if !coordinator.setup.apps.isEmpty {
             panel.close()

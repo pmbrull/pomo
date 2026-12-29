@@ -28,6 +28,9 @@ sha=$(shasum -a 256 "$source" | cut -d' ' -f1)
 
 # `macos: :sequoia` means that version or newer. It is LSMinimumSystemVersion by its name.
 #
+# brew runs the installer script before it moves the app, whatever the order here, which is the one that
+# `brew style` wants.
+#
 # The file that opens pomo at login goes with `--zap` only. Under `uninstall` it would go on every upgrade too,
 # and the switch in settings would be off again each time.
 cat > .build/pomo.rb <<CASK
@@ -42,16 +45,21 @@ cask "pomo" do
 
   depends_on macos: :sequoia
 
+  app "pomo-#{version}/pomo.app"
   installer script: {
     executable: "/bin/bash",
     args:       ["#{staged_path}/pomo-#{version}/scripts/brew-build.sh"],
   }
-  app "pomo-#{version}/pomo.app"
 
   uninstall quit: "$bundle_id"
 
   zap launchctl: "$bundle_id",
       trash:     "~/Library/Preferences/$bundle_id.plist"
+
+  caveats <<~EOS
+    Open pomo once, and its clock appears in the menu bar:
+      open -a pomo
+  EOS
 end
 CASK
 cat .build/pomo.rb

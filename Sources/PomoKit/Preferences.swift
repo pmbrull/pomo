@@ -17,8 +17,7 @@ public struct Preferences: Codable, Equatable, Sendable {
     }
 
     /// What everybody starts with. No app is chosen, because everybody has different ones, and until some
-    /// are,
-    /// nothing is hidden.
+    /// are, nothing is hidden.
     public init() {
         self.init(setups: [], currentID: nil, chimes: true, startsNextRound: false)
     }

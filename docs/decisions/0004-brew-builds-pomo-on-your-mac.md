@@ -31,7 +31,7 @@ Tried or considered, and not taken:
 - The first install takes a while, 15 seconds on a fast Mac and a minute or two on a slow one, and needs Swift
   6: Xcode 16, or Command Line Tools of the same age. Homebrew asks for those tools anyway. When they are too
   old or broken, the script says what to do.
-- The build happens on Macs we never see, so CI installs the cask on macOS 15 and 26, on Apple silicon and
+- The build happens on Macs we never see, so CI installs the cask on macOS 15 and 26, one of them also on
   Intel, and tries the blocking there too (`scripts/check-cask.sh`).
 - `SMAppService`, the newer way to open at login, refuses an app without a certificate ("operation not
   permitted"). pomo puts a file in `~/Library/LaunchAgents` instead.

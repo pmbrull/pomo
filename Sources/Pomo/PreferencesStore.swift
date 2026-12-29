@@ -1,4 +1,4 @@
-import AppKit
+import Foundation
 import PomoKit
 
 /// Keeps the preferences between launches, as one value in the user defaults.
