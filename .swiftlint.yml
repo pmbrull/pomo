@@ -1,0 +1,29 @@
+excluded:
+  - .build
+
+included:
+  - Sources
+  - Tests
+
+line_length:
+  warning: 110
+  error: 140
+  ignores_urls: true
+
+identifier_name:
+  min_length: 3
+  excluded: [id, up, to, at, on, a, b, x, y, dx, dy]
+
+type_body_length:
+  warning: 300
+  error: 400
+
+file_length:
+  warning: 400
+  error: 600
+
+disabled_rules:
+  - multiple_closures_with_trailing_closure
+  # swiftformat adds trailing commas and wraps multi-line guards its own way; the linter must agree.
+  - trailing_comma
+  - opening_brace

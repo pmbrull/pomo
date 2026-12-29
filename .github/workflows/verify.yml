@@ -1,0 +1,57 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          swift --version
+          brew install swiftformat swiftlint
+
+      - name: Verify
+        run: make verify
+
+      - name: Assemble the app
+        run: make app
+
+      # An app without its icon, its fonts or its Dock setting still builds.
+      - name: Check the app
+        run: |
+          app=.build/pomo.app/Contents
+          plutil -lint $app/Info.plist
+          test "$(/usr/libexec/PlistBuddy -c 'Print :LSUIElement' $app/Info.plist)" = true
+          test -f $app/Resources/AppIcon.icns
+          test "$(find $app/Resources/Fonts -name '*.ttf' | wc -l)" -eq 4
+          test -f $app/Resources/Fonts/OFL.txt
+
+  # People's own Macs build pomo when they install it, so this is where a compiler we do not have shows up.
+  # Not on macos-15-intel: it builds there, but that machine has no graphics card, and SwiftUI cannot draw.
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install through Homebrew, open, remove
+        run: |
+          swift --version
+          ./scripts/check-cask.sh
