@@ -1,0 +1,30 @@
+# `make hooks` installs these. Only what is fast; the tests run in CI and in `make verify`.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: \.md$
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: architecture
+        name: architecture
+        entry: ./scripts/check-architecture.sh
+        language: system
+        pass_filenames: false
+      - id: swiftformat
+        name: swiftformat
+        entry: swiftformat
+        language: system
+        types: [swift]
+      - id: swiftlint
+        name: swiftlint
+        entry: swiftlint lint --quiet --strict
+        language: system
+        types: [swift]
+        require_serial: true
