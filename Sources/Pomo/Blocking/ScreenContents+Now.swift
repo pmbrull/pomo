@@ -1,10 +1,10 @@
 import AppKit
 import PomoKit
 
+@MainActor
 extension ScreenContents {
     /// What can be seen right now, in AppKit's coordinates. Reading the list needs no permission as long as
     /// nobody asks for window titles, and it is right when an app's own hidden flag is not.
-    @MainActor
     static func now() -> ScreenContents {
         let list = CGWindowListCopyWindowInfo(
             .optionOnScreenOnly,

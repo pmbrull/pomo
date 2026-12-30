@@ -35,7 +35,7 @@ fmt: ## Format the Swift sources
 	swiftformat Sources Tests Package.swift
 
 fmt-check: ## Fail if anything is unformatted
-	@if command -v swiftformat >/dev/null; then swiftformat Sources Tests Package.swift --lint --quiet; \
+	@if command -v swiftformat >/dev/null; then swiftformat Sources Tests Package.swift --lint; \
 	else echo "SKIP fmt-check (brew install swiftformat)"; fi
 
 lint: ## Run SwiftLint
